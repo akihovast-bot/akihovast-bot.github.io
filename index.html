@@ -1,134 +1,624 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>闻幽幽的小站</title>
-  <meta name="description" content="闻幽幽的个人网站，记录生活、学习和新尝试。">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --ink: #2f2a33;
-      --muted: #7a7284;
-      --purple: #8a5aa8;
-      --pink: #e8a2c0;
-      --card: rgba(255, 255, 255, 0.72);
-    }
-    body {
-      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: var(--ink);
-      background: linear-gradient(160deg, #fdf6ec 0%, #f7eaf3 45%, #e9e4fb 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(60px);
-      opacity: 0.55;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .blob.one { width: 420px; height: 420px; background: #f6c9dc; top: -140px; right: -100px; }
-    .blob.two { width: 360px; height: 360px; background: #cdbcf2; bottom: -120px; left: -90px; }
-    .blob.three { width: 220px; height: 220px; background: #fbe3b9; top: 42%; left: 62%; }
-    main {
-      position: relative;
-      z-index: 1;
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 72px 24px 56px;
-    }
-    .hero { text-align: center; padding: 40px 0 52px; animation: rise 0.9s ease both; }
-    .avatar {
-      width: 92px; height: 92px;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.2rem; font-weight: 600; color: #fff;
-      background: linear-gradient(135deg, var(--pink), var(--purple));
-      box-shadow: 0 16px 36px rgba(138, 90, 168, 0.35);
-    }
-    h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); letter-spacing: 0.14em; margin-bottom: 14px; }
-    .tagline { font-size: 1.12rem; color: var(--muted); line-height: 1.9; }
-    .badge {
-      display: inline-block;
-      margin-top: 26px;
-      padding: 8px 22px;
-      border: 1px solid rgba(138, 90, 168, 0.45);
-      border-radius: 999px;
-      color: var(--purple);
-      background: rgba(255,255,255,0.55);
-      font-size: 0.95rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.8);
-      border-radius: 20px;
-      padding: 28px 24px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 12px 32px rgba(90, 70, 120, 0.10);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: rise 0.9s ease both;
-    }
-    .card:nth-child(2) { animation-delay: 0.12s; }
-    .card:nth-child(3) { animation-delay: 0.24s; }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(90, 70, 120, 0.16); }
-    .icon { font-size: 1.9rem; margin-bottom: 14px; }
-    .card h2 { font-size: 1.18rem; margin-bottom: 10px; letter-spacing: 0.04em; }
-    .card p { color: var(--muted); line-height: 1.8; font-size: 0.98rem; }
-    footer {
-      text-align: center;
-      margin-top: 56px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 2;
-    }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>闻幽幽的圣诞小屋 · Merry Christmas</title>
+<meta name="description" content="来闻幽幽的圣诞小屋：装饰一棵属于你的圣诞树，拆一个圣诞盲袋，收下一句祝福。">
+<meta property="og:title" content="闻幽幽的圣诞小屋">
+<meta property="og:description" content="装饰圣诞树 · 拆圣诞盲袋 · 收圣诞祝福">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akihovast-bot.github.io/">
+<style>
+:root{
+  --paper:#f6ead2; --paper2:#fdf6e3; --ink:#3b2d26;
+  --green:#2f5d46; --green2:#3e7a5c; --red:#a63d40; --red2:#c1504f;
+  --gold:#e0a526; --mustard:#d98e32; --cream:#fffaf0;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink); overflow-x:hidden;
+  background:
+    radial-gradient(circle at 15% 8%, rgba(224,165,38,.16), transparent 42%),
+    radial-gradient(circle at 88% 30%, rgba(166,61,64,.12), transparent 40%),
+    radial-gradient(circle at 10% 72%, rgba(47,93,70,.14), transparent 45%),
+    var(--paper);
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.5;
+  background-image:radial-gradient(rgba(59,45,38,.055) 1px, transparent 1.4px);
+  background-size:7px 7px;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:60}
+h1,h2,.serif{font-family:"Songti SC","STSong","SimSun",serif}
+.hand{font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+.wrap{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:0 20px}
+.garland{display:block;width:100%;height:54px}
+.garland .wire{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;opacity:.75}
+.bulb{animation:twinkle 1.6s steps(2,end) infinite}
+.bulb:nth-child(odd){animation-delay:.8s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+#soundBtn{
+  position:fixed;top:14px;right:14px;z-index:80;width:48px;height:48px;border-radius:50%;
+  border:2.5px solid var(--ink);background:var(--cream);cursor:pointer;
+  box-shadow:2px 3px 0 rgba(59,45,38,.85);display:grid;place-items:center;transition:transform .15s;
+}
+#soundBtn:active{transform:translate(2px,3px);box-shadow:0 0 0 rgba(0,0,0,0)}
+#soundBtn svg{width:24px;height:24px}
+#soundBtn .off-line{stroke:var(--red);stroke-width:3;stroke-linecap:round}
+#soundBtn.on .off-line{display:none}
+#soundBtn.on{background:#ffe9b8}
+.hero{text-align:center;padding:26px 0 8px;position:relative}
+.badge{
+  display:inline-block;background:var(--red);color:var(--cream);font-size:13px;letter-spacing:.35em;
+  padding:7px 16px 7px 20px;border:2.5px solid var(--ink);border-radius:999px;
+  transform:rotate(-2deg);box-shadow:2px 3px 0 rgba(59,45,38,.85);
+}
+.hero h1{
+  font-size:clamp(40px,8.5vw,76px);line-height:1.18;margin:22px 0 6px;color:var(--green);
+  text-shadow:3px 3px 0 rgba(224,165,38,.45);letter-spacing:.04em;
+}
+.hero h1 .name{color:var(--red)}
+.hero .en{letter-spacing:.5em;font-size:clamp(12px,2.6vw,16px);color:var(--mustard);font-weight:700;text-indent:.5em}
+.hero .sub{margin:16px auto 4px;font-size:clamp(15px,3.4vw,18px);line-height:1.9;max-width:560px}
+.hero-stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,4vw,36px);margin-top:6px}
+.hero-tree{width:clamp(150px,34vw,240px)}
+.hero-snowman{width:clamp(120px,28vw,195px);cursor:pointer}
+.wiggle{animation:wiggle 2.6s steps(6,end) infinite;transform-origin:50% 92%}
+@keyframes wiggle{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.wave-arm{transform-origin:88% 38%;animation:wave 1.4s steps(4,end) infinite}
+@keyframes wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-22deg)}}
+.sneeze{animation:sneeze .55s steps(5,end)}
+@keyframes sneeze{0%{transform:scale(1)}35%{transform:scale(1.1,.86) rotate(-4deg)}65%{transform:scale(.94,1.08) rotate(3deg)}100%{transform:scale(1)}}
+.ribbon{
+  margin:18px auto 6px;max-width:640px;background:var(--green);color:var(--cream);
+  border:2.5px solid var(--ink);border-radius:14px;transform:rotate(-.6deg);
+  box-shadow:3px 4px 0 rgba(59,45,38,.85);padding:16px 14px 14px;position:relative;
+}
+.ribbon::before,.ribbon::after{
+  content:"";position:absolute;top:-13px;width:74px;height:24px;background:rgba(224,165,38,.55);
+  border-left:2px dashed rgba(59,45,38,.35);border-right:2px dashed rgba(59,45,38,.35);
+}
+.ribbon::before{left:26px;transform:rotate(-7deg)}
+.ribbon::after{right:26px;transform:rotate(6deg)}
+.ribbon .label{font-size:14px;letter-spacing:.3em;text-indent:.3em;opacity:.92}
+.count{display:flex;justify-content:center;gap:clamp(8px,3vw,20px);margin-top:10px}
+.count .cell{background:var(--paper2);color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;
+  min-width:clamp(58px,15vw,82px);padding:8px 4px 6px;box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+.count .num{font-size:clamp(26px,6.5vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.count .unit{font-size:12px;margin-top:4px;color:var(--red);font-weight:700;letter-spacing:.2em}
+.ribbon .merry{font-size:clamp(24px,6vw,36px);font-weight:800;letter-spacing:.14em;padding:8px 0 4px}
+.scroll-hint{margin:22px 0 4px;font-size:14px;color:#7a6552;letter-spacing:.25em}
+.scroll-hint .arrow{display:block;font-size:22px;animation:bob 1.3s steps(3,end) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+section{padding:44px 0 30px;position:relative}
+.chapter{text-align:center;margin-bottom:8px}
+.chapter .no{
+  display:inline-block;background:var(--gold);border:2.5px solid var(--ink);border-radius:8px;
+  font-weight:800;padding:3px 12px;transform:rotate(-3deg);box-shadow:2px 2px 0 rgba(59,45,38,.85);font-size:14px;
+}
+.chapter h2{font-size:clamp(30px,6.5vw,46px);color:var(--green);margin:14px 0 8px;letter-spacing:.05em}
+.chapter p{font-size:15.5px;line-height:1.9;color:#5d4a3a;max-width:600px;margin:0 auto}
+.divider{display:block;width:100%;height:64px;margin:6px 0 -8px}
+.reveal{opacity:0;transform:translateY(26px) rotate(.4deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.reveal.in{opacity:1;transform:none}
+.decorate-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start;margin-top:22px}
+.tree-card{
+  background:linear-gradient(180deg,#fdf6e3,#f9edd2);border:2.5px solid var(--ink);border-radius:22px;
+  box-shadow:4px 5px 0 rgba(59,45,38,.85);padding:14px 10px 6px;position:relative;transform:rotate(-.4deg);
+}
+.tree-card::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:110px;height:26px;background:rgba(166,61,64,.4);border-left:2px dashed rgba(59,45,38,.3);border-right:2px dashed rgba(59,45,38,.3)}
+#mainTree{width:100%;height:auto;display:block}
+.slot{cursor:pointer}
+.slot .hint{fill:rgba(255,250,240,0);stroke:rgba(59,45,38,0);stroke-width:2;stroke-dasharray:5 5;transition:all .2s}
+body.picking .slot.empty .hint{fill:rgba(255,250,240,.55);stroke:rgba(166,61,64,.75)}
+.slot .placed{transform-origin:center;animation:pop .38s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-24deg)}100%{transform:scale(1) rotate(0)}}
+.tray{
+  background:var(--cream);border:2.5px solid var(--ink);border-radius:22px;
+  box-shadow:4px 5px 0 rgba(59,45,38,.85);padding:18px;transform:rotate(.5deg);
+}
+.tray h3{font-size:18px;color:var(--red);margin-bottom:4px}
+.tray .tip{font-size:13.5px;color:#7a6552;line-height:1.8;margin-bottom:14px}
+.ornaments{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.orn-btn{
+  background:var(--paper2);border:2.5px solid var(--ink);border-radius:16px;padding:8px 2px 5px;
+  cursor:pointer;transition:transform .15s,background .15s;font-family:inherit;
+}
+.orn-btn svg{width:42px;height:42px;display:block;margin:0 auto}
+.orn-btn span{font-size:12px;font-weight:700}
+.orn-btn:hover{transform:translateY(-3px) rotate(-2deg)}
+.orn-btn.selected{background:#ffe9b8;transform:translateY(-4px) rotate(-2deg);box-shadow:2px 3px 0 rgba(59,45,38,.85)}
+.tree-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{
+  font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;border:2.5px solid var(--ink);
+  border-radius:999px;padding:11px 20px;box-shadow:2px 3px 0 rgba(59,45,38,.85);transition:transform .12s,box-shadow .12s;
+  background:var(--cream);color:var(--ink);
+}
+.btn:active{transform:translate(2px,3px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.btn.primary{background:var(--red);color:var(--cream)}
+.btn.green{background:var(--green);color:var(--cream)}
+.mini-snowman{width:104px;margin:14px auto 0;display:block;cursor:pointer}
+.hop{animation:hop .5s steps(4,end)}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px) rotate(-3deg)}}
+.bags-stage{position:relative;margin-top:10px}
+.bags-tree{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:min(340px,72vw);opacity:.96;pointer-events:none}
+.bags{display:flex;justify-content:center;gap:clamp(12px,4vw,34px);padding-top:clamp(190px,42vw,262px);position:relative;z-index:2}
+.bag{
+  width:clamp(96px,26vw,150px);aspect-ratio:.78;border:2.5px solid var(--ink);border-radius:10px 10px 16px 16px;
+  cursor:pointer;position:relative;box-shadow:3px 4px 0 rgba(59,45,38,.85);transition:transform .18s;
+  font-family:inherit;
+}
+.bag:hover{transform:translateY(-6px) rotate(-2deg)}
+.bag::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:20px;border-bottom:2.5px dashed rgba(59,45,38,.65);
+  background:repeating-linear-gradient(90deg,rgba(255,250,240,.5) 0 8px,transparent 8px 16px);
+}
+.bag .q{font-size:clamp(38px,9vw,56px);font-weight:900;color:var(--cream);
+  text-shadow:2.5px 2.5px 0 rgba(59,45,38,.8);display:block;margin-top:34%}
+.bag .tag{position:absolute;bottom:10px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  background:var(--cream);border:2px solid var(--ink);border-radius:6px;font-size:12px;font-weight:800;padding:2px 9px;white-space:nowrap}
+.bag.red{background:repeating-linear-gradient(45deg,var(--red2) 0 16px,var(--red) 16px 32px)}
+.bag.green{background:radial-gradient(circle at 30% 35%,#ffe9b8 0 7px,transparent 8px),radial-gradient(circle at 70% 60%,#ffe9b8 0 7px,transparent 8px),radial-gradient(circle at 45% 82%,#ffe9b8 0 7px,transparent 8px),var(--green2)}
+.bag.gold{background:repeating-linear-gradient(-45deg,var(--gold) 0 14px,var(--mustard) 14px 28px)}
+.bag.shaking{animation:shake .55s steps(7,end)}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg) translateY(-5px)}45%{transform:rotate(5deg)}70%{transform:rotate(-4deg) translateY(-3px)}}
+.bag.opened{opacity:.45;transform:rotate(-4deg) scale(.94);pointer-events:none}
+.bag.dim{opacity:.55}
+.blessing-zone{min-height:196px;display:grid;place-items:center;margin-top:28px;position:relative}
+.blessing-card{
+  max-width:520px;width:100%;background:var(--cream);border:2.5px solid var(--ink);border-radius:18px;
+  box-shadow:4px 5px 0 rgba(59,45,38,.85);padding:26px 26px 20px;text-align:center;position:relative;
+  transform:rotate(-1deg);
+}
+.blessing-card::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(2deg);
+  width:96px;height:24px;background:rgba(47,93,70,.38);border-left:2px dashed rgba(59,45,38,.3);border-right:2px dashed rgba(59,45,38,.3)}
+.blessing-card.hidden-card{background:linear-gradient(160deg,#fff3cf,#ffe1a1);border-color:#8a5a12}
+.blessing-card .kind{font-size:12.5px;letter-spacing:.35em;text-indent:.35em;color:var(--red);font-weight:800}
+.blessing-card .text{font-size:clamp(19px,4.6vw,24px);line-height:1.75;margin:12px 0 8px;font-weight:700}
+.blessing-card .from{font-size:14px;color:#7a6552}
+.blessing-card.pop-in{animation:cardIn .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cardIn{0%{transform:scale(.5) rotate(-9deg) translateY(50px);opacity:0}100%{transform:scale(1) rotate(-1deg);opacity:1}}
+.bags-snowman{width:92px;margin:0 auto;display:block;cursor:pointer}
+.confetti{position:absolute;width:10px;height:14px;pointer-events:none;z-index:5;border:1.5px solid rgba(59,45,38,.5)}
+.postcard{
+  max-width:780px;margin:24px auto 0;background:var(--paper2);border:2.5px solid var(--ink);border-radius:16px;
+  box-shadow:5px 6px 0 rgba(59,45,38,.85);padding:clamp(22px,5vw,40px);position:relative;transform:rotate(.5deg);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,36px);overflow:hidden;
+}
+.postcard::after{content:"";position:absolute;inset:10px;border:2px dashed rgba(166,61,64,.5);border-radius:10px;pointer-events:none}
+.postcard .left{text-align:center}
+.postcard .left svg{width:min(230px,58vw)}
+.postcard h3{font-size:clamp(24px,5.5vw,34px);color:var(--red);letter-spacing:.06em;margin-bottom:12px}
+.postcard .msg{font-size:16.5px;line-height:2.05}
+.postcard .sign{margin-top:18px;font-size:26px;color:var(--green);transform:rotate(-3deg);display:inline-block}
+.postcard .date{font-size:13px;color:#7a6552;letter-spacing:.2em;margin-top:6px}
+.stamp{
+  position:absolute;top:18px;right:18px;width:76px;background:var(--cream);border:2px dashed var(--ink);
+  border-radius:6px;padding:5px;transform:rotate(5deg);text-align:center;z-index:2;
+}
+.stamp svg{width:100%;display:block}
+.stamp span{font-size:10px;font-weight:800;letter-spacing:.15em}
+footer{text-align:center;padding:36px 0 52px;color:#7a6552;font-size:14px;line-height:2}
+footer .heart{color:var(--red)}
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:90;background:var(--ink);color:var(--cream);
+  padding:12px 22px;border-radius:999px;font-size:15px;font-weight:700;transition:transform .35s cubic-bezier(.2,1.4,.4,1);
+  box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:88vw;text-align:center;
+}
+#toast.show{transform:translate(-50%,0)}
+@media (max-width:760px){
+  .decorate-grid{grid-template-columns:1fr}
+  .postcard{grid-template-columns:1fr;text-align:center}
+  .postcard .msg{text-align:left}
+  .stamp{width:62px}
+  .garland{height:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
-  <div class="blob one"></div>
-  <div class="blob two"></div>
-  <div class="blob three"></div>
-  <main>
-    <section class="hero">
-      <div class="avatar">幽</div>
-      <h1>闻幽幽</h1>
-      <p class="tagline">你好，欢迎来到我的小站。<br>这里会慢慢记录我的生活、学习和新尝试。</p>
-      <span class="badge">✨ 第一个公开网站 · 2026.12.18 上线</span>
-    </section>
+<canvas id="snow"></canvas>
+<button id="soundBtn" aria-label="开关声音" title="开关声音">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M6 3v18M6 3c4 0 4 4 8 4M6 21c4 0 4-4 8-4" stroke="#3b2d26" stroke-width="2.2" stroke-linecap="round"/><path d="M14 7c2.5 1.2 2.5 8.8 0 10" stroke="#a63d40" stroke-width="2.2" stroke-linecap="round"/><line class="off-line" x1="4" y1="4" x2="20" y2="20"/></svg>
+</button>
 
-    <section class="grid">
-      <article class="card">
-        <div class="icon">🛍️</div>
-        <h2>小红书小店</h2>
-        <p>正在筹备我的小红书店铺，学习选品和铺货中。好物分享，敬请期待。</p>
-      </article>
-      <article class="card">
-        <div class="icon">🌱</div>
-        <h2>学习记录</h2>
-        <p>从零开始学新东西：电商、GitHub、建网站……一点一点来，每天进步一点点。</p>
-      </article>
-      <article class="card">
-        <div class="icon">💌</div>
-        <h2>生活碎片</h2>
-        <p>记录日常里的小确幸。愿我们都能把普通的日子，过得闪闪发光。</p>
-      </article>
-    </section>
+<div class="wrap">
+  <svg class="garland" id="garlandTop" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"></svg>
 
-    <footer>
-      <p>© 2026 闻幽幽 · 用 GitHub Pages 搭建</p>
-      <p>慢慢来，比较快。</p>
-    </footer>
-  </main>
+  <header class="hero">
+    <span class="badge">2026 圣诞限定</span>
+    <h1><span class="name">闻幽幽</span>的圣诞小屋</h1>
+    <div class="en">MERRY CHRISTMAS</div>
+    <p class="sub">欢迎来到我的圣诞小屋。<br>装饰一棵属于你的圣诞树，拆一个盲袋，收下一句祝福，再慢慢逛。</p>
+    <div class="hero-stage">
+      <div class="hero-tree" id="heroTree"></div>
+      <div class="hero-snowman wiggle" id="heroSnowman" title="点点小雪人"></div>
+    </div>
+    <div class="ribbon">
+      <div id="countdownBox">
+        <div class="label">距离圣诞节还有</div>
+        <div class="count">
+          <div class="cell"><div class="num" id="cdD">–</div><div class="unit">天</div></div>
+          <div class="cell"><div class="num" id="cdH">–</div><div class="unit">小时</div></div>
+          <div class="cell"><div class="num" id="cdM">–</div><div class="unit">分钟</div></div>
+          <div class="cell"><div class="num" id="cdS">–</div><div class="unit">秒</div></div>
+        </div>
+      </div>
+      <div class="merry" id="merryBox" style="display:none">🎄 圣诞快乐 🎄</div>
+    </div>
+    <div class="scroll-hint">往下逛逛<span class="arrow">⌄</span></div>
+  </header>
+
+  <svg class="divider" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 52 Q 140 18 300 44 T 620 40 T 1000 34 L1000 70 L0 70 Z" fill="#fffaf0" stroke="#3b2d26" stroke-width="2.5"/>
+  </svg>
+
+  <section id="decorate" class="reveal">
+    <div class="chapter">
+      <span class="no">01</span>
+      <h2>装饰你的专属圣诞树</h2>
+      <p>先点一个装饰，再点树上亮起来的小圈圈，就挂好啦。点已挂好的装饰可以摘下来，怎么挂都好看。</p>
+    </div>
+    <div class="decorate-grid">
+      <div class="tree-card"><div id="mainTreeWrap"></div></div>
+      <div class="tray">
+        <h3>装饰托盘</h3>
+        <p class="tip">小雪人把装饰都给你端来了，挑你喜欢的吧。</p>
+        <div class="ornaments" id="ornaments"></div>
+        <div class="tree-actions">
+          <button class="btn primary" id="randomBtn">随机装饰</button>
+          <button class="btn" id="clearBtn">清空重来</button>
+          <button class="btn green" id="saveBtn">保存成图片</button>
+        </div>
+        <div class="mini-snowman wiggle" id="traySnowman" title="点点小雪人"></div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="divider" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 34 Q 180 62 380 38 T 760 44 T 1000 26 L1000 70 L0 70 Z" fill="#fffaf0" stroke="#3b2d26" stroke-width="2.5"/>
+  </svg>
+
+  <section id="blindbag" class="reveal">
+    <div class="chapter">
+      <span class="no">02</span>
+      <h2>拆一个圣诞盲袋</h2>
+      <p>树下摆着三个盲袋，选一个撕开看看。里面藏着一句祝福，还有小概率的隐藏款哦。</p>
+    </div>
+    <div class="bags-stage">
+      <div class="bags-tree" id="bagsTree"></div>
+      <div class="bags" id="bags">
+        <button class="bag red" data-bag="0"><span class="q">?</span><span class="tag">条纹袋</span></button>
+        <button class="bag green" data-bag="1"><span class="q">?</span><span class="tag">波点袋</span></button>
+        <button class="bag gold" data-bag="2"><span class="q">?</span><span class="tag">金闪袋</span></button>
+      </div>
+    </div>
+    <div class="blessing-zone" id="blessingZone">
+      <div class="bags-snowman wiggle" id="bagsSnowman" title="小雪人在偷看"></div>
+    </div>
+    <div style="text-align:center">
+      <button class="btn primary" id="againBtn" style="display:none">再拆一个</button>
+    </div>
+  </section>
+
+  <svg class="divider" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 48 Q 160 16 340 42 T 680 36 T 1000 44 L1000 70 L0 70 Z" fill="#fffaf0" stroke="#3b2d26" stroke-width="2.5"/>
+  </svg>
+
+  <section id="card" class="reveal">
+    <div class="chapter">
+      <span class="no">03</span>
+      <h2>一张圣诞贺卡送给你</h2>
+      <p>这是你亲手装饰的圣诞树，还有你抽到的祝福，都收进这张贺卡里啦。</p>
+    </div>
+    <div class="postcard">
+      <div class="stamp"><div id="stampSnowman"></div><span>2026 · 圣诞</span></div>
+      <div class="left"><div id="cardTree"></div></div>
+      <div>
+        <h3>Merry Christmas</h3>
+        <p class="msg" id="cardMsg">愿你的冬天有雪、有光、有热可可，也有人把你放在心上。圣诞快乐，愿新的一年，万事都如你所愿。</p>
+        <div class="sign hand">—— 闻幽幽</div>
+        <div class="date">2026 年 12 月 25 日 · 圣诞小屋</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>闻幽幽的圣诞小屋 · 2026</div>
+    <div>用 <span class="heart">♥</span> 和一点点雪花做成</div>
+  </footer>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const INK="#3b2d26";
+const $=s=>document.querySelector(s);
+let toastTimer;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+let soundOn=false, audioCtx=null;
+$("#soundBtn").addEventListener("click",()=>{
+  soundOn=!soundOn;
+  $("#soundBtn").classList.toggle("on",soundOn);
+  if(soundOn){ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); chime([880,1174]); toast("声音打开啦，叮叮当"); }
+  else toast("声音关掉啦，安安静静的");
+});
+function chime(notes){
+  if(!soundOn||!audioCtx) return;
+  notes.forEach((f,i)=>{
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="sine"; o.frequency.value=f;
+    g.gain.setValueAtTime(.16,audioCtx.currentTime+i*.12);
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+i*.12+.55);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(audioCtx.currentTime+i*.12); o.stop(audioCtx.currentTime+i*.12+.6);
+  });
+}
+(function(){
+  const cv=$("#snow"), ctx=cv.getContext("2d");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,flakes=[];
+  function resize(){
+    W=cv.width=innerWidth; H=cv.height=innerHeight;
+    const n=reduced?0:(innerWidth<760?55:110);
+    flakes=Array.from({length:n},()=>({
+      x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.8,
+      s:.35+Math.random()*.9,ph:Math.random()*Math.PI*2,sw:.4+Math.random()*.9
+    }));
+  }
+  resize(); addEventListener("resize",resize);
+  (function loop(t){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle="rgba(255,252,245,.92)";
+    for(const f of flakes){
+      f.y+=f.s; f.x+=Math.sin(t/1400+f.ph)*f.sw*.4;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
+      if(f.x>W+6)f.x=-6; if(f.x<-6)f.x=W+6;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  })(0);
+})();
+(function(){
+  const colors=["#c1504f","#e0a526","#3e7a5c","#e8e3d5"];
+  let bulbs="";
+  for(let i=0;i<14;i++){
+    const x=36+i*72, y=34+Math.sin(i/13*Math.PI)*16+((i%2)?5:-3);
+    bulbs+=`<g class="bulb"><line x1="${x}" y1="${y-12}" x2="${x}" y2="${y}" stroke="${INK}" stroke-width="2.4"/><circle cx="${x}" cy="${y+8}" r="8.5" fill="${colors[i%4]}" stroke="${INK}" stroke-width="2.4"/></g>`;
+  }
+  $("#garlandTop").innerHTML=`<path class="wire" d="M0 8 Q 250 52 500 30 T 1000 10"/>${bulbs}`;
+})();
+const ORNAMENTS={
+  ballRed:{name:"红彩球",svg:`<line x1="0" y1="-24" x2="0" y2="-14" stroke="${INK}" stroke-width="2.6"/><rect x="-6" y="-16" width="12" height="7" rx="2" fill="#e0a526" stroke="${INK}" stroke-width="2.4"/><circle cx="0" cy="4" r="17" fill="#c1504f" stroke="${INK}" stroke-width="2.8"/><path d="M-16 -2 Q 0 6 16 -2" fill="none" stroke="#fdf6e3" stroke-width="3.4" stroke-linecap="round"/><circle cx="-6" cy="-3" r="3.4" fill="#fffaf0" opacity=".85"/>`},
+  ballGold:{name:"金彩球",svg:`<line x1="0" y1="-24" x2="0" y2="-14" stroke="${INK}" stroke-width="2.6"/><rect x="-6" y="-16" width="12" height="7" rx="2" fill="#a63d40" stroke="${INK}" stroke-width="2.4"/><circle cx="0" cy="4" r="17" fill="#e0a526" stroke="${INK}" stroke-width="2.8"/><path d="M0 -9 l3.2 6.6 7.3 1 -5.3 5.1 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.3 -5.1 7.3 -1Z" fill="#fff3cf" stroke="${INK}" stroke-width="2"/>`},
+  star:{name:"小星星",svg:`<path d="M0 -22 L6 -7 L22 -6 L10 4 L14 20 L0 11 L-14 20 L-10 4 L-22 -6 L-6 -7Z" fill="#f2c14e" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><circle cx="-4" cy="1" r="1.9" fill="${INK}"/><circle cx="5" cy="1" r="1.9" fill="${INK}"/><path d="M-3 6 Q0 9 4 6" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`},
+  bell:{name:"小铃铛",svg:`<circle cx="0" cy="-17" r="4.5" fill="none" stroke="${INK}" stroke-width="2.6"/><path d="M-13 12 Q-13 -12 0 -14 Q13 -12 13 12 L17 17 L-17 17Z" fill="#e0a526" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><circle cx="0" cy="21" r="4.6" fill="#a63d40" stroke="${INK}" stroke-width="2.4"/>`},
+  candy:{name:"拐杖糖",svg:`<path d="M8 22 L8 -8 a9 9 0 1 0 -18 0" fill="none" stroke="#fffaf0" stroke-width="11" stroke-linecap="round"/><path d="M8 22 L8 -8 a9 9 0 1 0 -18 0" fill="none" stroke="#c1504f" stroke-width="11" stroke-linecap="round" stroke-dasharray="7 9"/>`},
+  bow:{name:"蝴蝶结",svg:`<path d="M0 0 L-21 -13 Q-26 0 -21 13Z" fill="#c1504f" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M0 0 L21 -13 Q26 0 21 13Z" fill="#c1504f" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M-4 6 L-9 22 L-2 19 L2 23 L4 6Z" fill="#a63d40" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="0" cy="0" r="6" fill="#e0a526" stroke="${INK}" stroke-width="2.6"/>`},
+  gift:{name:"小礼物",svg:`<rect x="-16" y="-6" width="32" height="26" rx="3" fill="#3e7a5c" stroke="${INK}" stroke-width="2.8"/><rect x="-19" y="-14" width="38" height="10" rx="3" fill="#2f5d46" stroke="${INK}" stroke-width="2.8"/><rect x="-3.5" y="-14" width="7" height="34" fill="#e0a526"/><path d="M0 -14 q-12 -13 -15 -4 q-2 7 15 4 q17 3 15 -4 q-3 -9 -15 4" fill="none" stroke="#c1504f" stroke-width="3.4" stroke-linecap="round"/>`},
+  snowHead:{name:"小雪人",svg:`<circle cx="0" cy="3" r="16" fill="#fffdf6" stroke="${INK}" stroke-width="2.8"/><path d="M-13 -8 Q0 -16 13 -8 L11 -2 Q0 -8 -11 -2Z" fill="#a63d40" stroke="${INK}" stroke-width="2.4"/><circle cx="13" cy="-11" r="4.6" fill="#fffdf6" stroke="${INK}" stroke-width="2.2"/><circle cx="-5" cy="1" r="2" fill="${INK}"/><circle cx="5" cy="1" r="2" fill="${INK}"/><path d="M0 4 L11 6.5 L0 8.5Z" fill="#d98e32" stroke="${INK}" stroke-width="2"/><circle cx="-9" cy="8" r="3.4" fill="#f3b8b0"/><circle cx="9" cy="8" r="3.4" fill="#f3b8b0"/>`}
+};
+const ORN_KEYS=Object.keys(ORNAMENTS);
+const SLOTS=[
+  [200,64],[200,138],[158,172],[242,172],[128,224],[200,234],[272,224],
+  [104,292],[166,306],[234,306],[296,292],[84,368],[148,384],[214,388],[280,378],[322,362]
+];
+function treeSVG(decorations,interactive){
+  const orns=SLOTS.map(([x,y],i)=>{
+    const type=decorations[i];
+    const placed=type?`<g class="placed"><g transform="translate(${x} ${y}) scale(${i===0?1.25:.92})">${ORNAMENTS[type].svg}</g></g>`:"";
+    if(!interactive) return placed;
+    return `<g class="slot ${type?"filled":"empty"}" data-slot="${i}"><circle class="hint" cx="${x}" cy="${y}" r="27"/><circle cx="${x}" cy="${y}" r="27" fill="transparent"/>${placed}</g>`;
+  }).join("");
+  return `<svg viewBox="0 0 400 520" ${interactive?'id="mainTree"':''} role="img" aria-label="圣诞树">
+    <ellipse cx="200" cy="492" rx="150" ry="20" fill="#fffaf0" stroke="${INK}" stroke-width="2.6"/>
+    <path d="M186 430 h28 l5 52 h-38Z" fill="#8a5a3b" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M200 30 Q238 104 292 168 Q240 184 200 178 Q158 184 108 168 Q162 102 200 30Z" fill="#3e7a5c" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M200 128 Q262 216 330 292 Q262 312 200 304 Q138 312 70 292 Q138 214 200 128Z" fill="#35704f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M200 238 Q282 336 362 424 Q278 448 200 438 Q122 448 38 424 Q118 334 200 238Z" fill="#2f5d46" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M126 176 Q200 206 274 176" fill="none" stroke="#e0a526" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
+    <path d="M92 298 Q200 336 308 298" fill="none" stroke="#c1504f" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
+    <path d="M64 428 Q200 462 336 428" fill="none" stroke="#e0a526" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
+    ${orns}
+  </svg>`;
+}
+function snowmanSVG(waving){
+  return `<svg viewBox="0 0 200 230" role="img" aria-label="小雪人">
+    <ellipse cx="100" cy="216" rx="66" ry="11" fill="#fffaf0" stroke="${INK}" stroke-width="2.6"/>
+    <path d="M52 138 Q24 126 14 102" fill="none" stroke="#8a5a3b" stroke-width="6" stroke-linecap="round"/>
+    <g class="${waving?"wave-arm":""}"><path d="M148 132 Q178 116 184 88" fill="none" stroke="#8a5a3b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M184 88 l10 -12 M184 88 l15 -4" stroke="#8a5a3b" stroke-width="5" stroke-linecap="round"/></g>
+    <circle cx="100" cy="168" r="52" fill="#fffdf6" stroke="${INK}" stroke-width="3"/>
+    <circle cx="100" cy="88" r="40" fill="#fffdf6" stroke="${INK}" stroke-width="3"/>
+    <path d="M64 66 Q100 40 136 66 L130 80 Q100 62 70 80Z" fill="#a63d40" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+    <circle cx="138" cy="58" r="11" fill="#fffdf6" stroke="${INK}" stroke-width="2.6"/>
+    <circle cx="86" cy="86" r="3.6" fill="${INK}"/><circle cx="114" cy="86" r="3.6" fill="${INK}"/>
+    <path d="M100 92 L132 99 L100 105Z" fill="#d98e32" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M84 108 Q100 118 116 108" fill="none" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="72" cy="102" r="7" fill="#f3b8b0"/><circle cx="128" cy="102" r="7" fill="#f3b8b0"/>
+    <path d="M66 124 Q100 140 134 124 L136 142 Q100 158 64 142Z" fill="#e0a526" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M118 140 l8 34 M126 140 l12 30" stroke="#e0a526" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="100" cy="168" r="4.4" fill="${INK}"/><circle cx="100" cy="188" r="4.4" fill="${INK}"/>
+  </svg>`;
+}
+$("#heroSnowman").innerHTML=snowmanSVG(true);
+$("#traySnowman").innerHTML=snowmanSVG(false);
+$("#bagsSnowman").innerHTML=snowmanSVG(true);
+$("#stampSnowman").innerHTML=snowmanSVG(false);
+function burst(anchor,n,colors){
+  const r=anchor.getBoundingClientRect();
+  for(let i=0;i<n;i++){
+    const s=document.createElement("span"); s.className="confetti";
+    s.style.background=colors[i%colors.length];
+    s.style.left=(r.left+r.width/2+scrollX)+"px"; s.style.top=(r.top+r.height/3+scrollY)+"px";
+    s.style.borderRadius=i%2?"50%":"2px"; document.body.appendChild(s);
+    const ang=Math.random()*Math.PI*2, dist=50+Math.random()*90;
+    s.animate([
+      {transform:"translate(0,0) rotate(0)",opacity:1},
+      {transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+70}px) rotate(${Math.random()*540-270}deg)`,opacity:0}
+    ],{duration:850+Math.random()*450,easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish=()=>s.remove();
+  }
+}
+document.querySelectorAll("#heroSnowman,#traySnowman,#bagsSnowman").forEach(el=>{
+  el.addEventListener("click",()=>{
+    el.classList.remove("sneeze"); void el.offsetWidth; el.classList.add("sneeze");
+    chime([1568,2093]);
+    burst(el,10,["#ffffff","#ffe9b8","#f3b8b0"]);
+  });
+});
+let decorations=[];
+try{ decorations=JSON.parse(localStorage.getItem("youyou-tree")||"[]"); }catch(e){ decorations=[]; }
+if(!Array.isArray(decorations)||decorations.length!==SLOTS.length)
+  decorations=SLOTS.map((_,i)=> i===0?"star":null);
+let selected=null;
+function renderTrees(){
+  $("#mainTreeWrap").innerHTML=treeSVG(decorations,true);
+  $("#heroTree").innerHTML=treeSVG(decorations,false);
+  $("#bagsTree").innerHTML=treeSVG(decorations,false);
+  $("#cardTree").innerHTML=treeSVG(decorations,false);
+  document.querySelectorAll("#mainTree .slot").forEach(g=>{
+    g.addEventListener("click",()=>onSlot(+g.dataset.slot));
+  });
+  try{ localStorage.setItem("youyou-tree",JSON.stringify(decorations)); }catch(e){}
+}
+function onSlot(i){
+  if(decorations[i] && !selected){
+    decorations[i]=null; renderTrees(); chime([659]); toast("摘下来啦"); return;
+  }
+  if(!selected){ toast("先在装饰托盘里点一个装饰哦"); return; }
+  decorations[i]=selected; renderTrees(); chime([1046,1318]);
+  const sm=$("#traySnowman"); sm.classList.remove("hop"); void sm.offsetWidth; sm.classList.add("hop");
+  if(decorations.every(Boolean)) toast("整棵树都挂满啦，太漂亮了！");
+}
+$("#ornaments").innerHTML=ORN_KEYS.map(k=>
+  `<button class="orn-btn" data-orn="${k}"><svg viewBox="-30 -30 60 60">${ORNAMENTS[k].svg}</svg><span>${ORNAMENTS[k].name}</span></button>`
+).join("");
+document.querySelectorAll(".orn-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const k=btn.dataset.orn;
+    if(selected===k){ selected=null; btn.classList.remove("selected"); document.body.classList.remove("picking"); return; }
+    selected=k;
+    document.querySelectorAll(".orn-btn").forEach(b=>b.classList.toggle("selected",b===btn));
+    document.body.classList.add("picking");
+    chime([880]);
+    toast(`选了${ORNAMENTS[k].name}，点树上的小圈圈挂上去`);
+  });
+});
+$("#randomBtn").addEventListener("click",()=>{
+  decorations=SLOTS.map((_,i)=> i===0?"star":ORN_KEYS[Math.floor(Math.random()*ORN_KEYS.length)]);
+  renderTrees(); chime([784,988,1175,1568]); toast("小雪人帮你装饰好啦");
+});
+$("#clearBtn").addEventListener("click",()=>{
+  decorations=SLOTS.map(()=>null); renderTrees(); chime([523]); toast("清空啦，重新开始装饰吧");
+});
+$("#saveBtn").addEventListener("click",()=>{
+  const svg=treeSVG(decorations,false).replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1040"');
+  const img=new Image();
+  img.onload=()=>{
+    const cv=document.createElement("canvas"); cv.width=900; cv.height=1240;
+    const c=cv.getContext("2d");
+    c.fillStyle="#f6ead2"; c.fillRect(0,0,900,1240);
+    c.strokeStyle=INK; c.lineWidth=5; c.strokeRect(26,26,848,1188);
+    c.fillStyle="#2f5d46"; c.textAlign="center";
+    c.font="bold 52px 'Songti SC','STSong',serif";
+    c.fillText("闻幽幽的圣诞小屋",450,104);
+    c.drawImage(img,110,128,680,884);
+    c.fillStyle="#a63d40"; c.font="bold 34px 'Kaiti SC','STKaiti',serif";
+    c.fillText("Merry Christmas · 2026",450,1086);
+    c.fillStyle="#7a6552"; c.font="26px sans-serif";
+    c.fillText("akihovast-bot.github.io",450,1140);
+    const a=document.createElement("a");
+    a.download="闻幽幽的圣诞树.png"; a.href=cv.toDataURL("image/png"); a.click();
+    toast("保存好啦，去分享给朋友吧");
+  };
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+});
+renderTrees();
+function tickCountdown(){
+  const now=new Date(), year=now.getFullYear();
+  const xmas=new Date(year,11,25,0,0,0), dayAfter=new Date(year,11,26,0,0,0);
+  const box=$("#countdownBox"), merry=$("#merryBox");
+  if(now>=xmas && now<dayAfter){
+    box.style.display="none"; merry.style.display="block"; merry.textContent="🎄 圣诞快乐 🎄"; return;
+  }
+  if(now>=dayAfter){
+    box.style.display="none"; merry.style.display="block"; merry.textContent="圣诞快乐 · 期待新年"; return;
+  }
+  const diff=xmas-now;
+  $("#cdD").textContent=Math.floor(diff/864e5);
+  $("#cdH").textContent=String(Math.floor(diff/36e5)%24).padStart(2,"0");
+  $("#cdM").textContent=String(Math.floor(diff/6e4)%60).padStart(2,"0");
+  $("#cdS").textContent=String(Math.floor(diff/1e3)%60).padStart(2,"0");
+}
+tickCountdown(); setInterval(tickCountdown,1000);
+const BLESSINGS=[
+  {kind:"温馨款",text:"愿你的冬天，有热可可，有人惦记，有说不完的晚安。"},
+  {kind:"温馨款",text:"愿你被这个世界温柔以待，就像雪落在手心那样轻。"},
+  {kind:"温馨款",text:"不管今年过得怎么样，你都已经很努力啦。圣诞快乐。"},
+  {kind:"温馨款",text:"愿你爱的人都在身边，愿你想见的人会来见你。"},
+  {kind:"温馨款",text:"把烦恼留在今年，把好运打包带走，圣诞老人亲自配送。"},
+  {kind:"搞笑款",text:"圣诞老人说你今年表现不错，奖励你继续可爱，明年再接再厉。"},
+  {kind:"搞笑款",text:"你的圣诞礼物正在派送中，快递员是麋鹿，可能有点慢，但一定到。"},
+  {kind:"搞笑款",text:"恭喜你抽中“吃不胖”祝福，有效期整个冬天，放心吃姜饼吧。"},
+  {kind:"搞笑款",text:"小雪人托我告诉你：天冷多穿点，感冒了它可不负责。"},
+  {kind:"搞笑款",text:"愿你的钱包像圣诞树一样，挂满了好东西，还越挂越多。"},
+  {kind:"文艺款",text:"雪落无声，愿你心安；灯火可亲，愿你有梦。"},
+  {kind:"文艺款",text:"愿所有等待都有回响，愿所有冬天都有春天。"},
+  {kind:"文艺款",text:"把日子过成诗，把圣诞过成童话，你值得所有的美好。"},
+  {kind:"文艺款",text:"星星落在树梢上，好运落在你肩上。"},
+  {kind:"文艺款",text:"愿你眼里有光，心里有火，脚下有路，身后有家。"},
+  {kind:"好运款",text:"叮！你的好运已到账，请在新的一年里慢慢花。"},
+  {kind:"好运款",text:"愿明年你想要的都得到，得不到的都释怀。"},
+  {kind:"好运款",text:"圣诞的铃铛响了，你的愿望正在排队实现中。"}
+];
+const HIDDEN={kind:"★ 隐藏款 ★",text:"哇，你拆到了隐藏款！小雪人说，你是今年圣诞最幸运的人，愿你所有的愿望都成真。",hidden:true};
+let bagBusy=false, lastBlessing=null;
+try{ lastBlessing=JSON.parse(localStorage.getItem("youyou-blessing")||"null"); }catch(e){}
+if(lastBlessing) $("#cardMsg").textContent=lastBlessing.text;
+document.querySelectorAll(".bag").forEach(bag=>{
+  bag.addEventListener("click",()=>{
+    if(bagBusy) return; bagBusy=true;
+    document.querySelectorAll(".bag").forEach(b=>{ if(b!==bag)b.classList.add("dim"); });
+    bag.classList.add("shaking"); chime([659,784,988]);
+    setTimeout(()=>{
+      bag.classList.remove("shaking"); bag.classList.add("opened");
+      const got=Math.random()<0.06?HIDDEN:BLESSINGS[Math.floor(Math.random()*BLESSINGS.length)];
+      lastBlessing=got;
+      try{ localStorage.setItem("youyou-blessing",JSON.stringify(got)); }catch(e){}
+      $("#cardMsg").textContent=got.text;
+      $("#blessingZone").innerHTML=
+        `<div class="blessing-card pop-in ${got.hidden?"hidden-card":""}">
+           <div class="kind">${got.kind}</div>
+           <div class="text hand">${got.text}</div>
+           <div class="from">—— 来自闻幽幽的圣诞小屋</div>
+         </div>`;
+      burst(bag,got.hidden?42:26,["#c1504f","#e0a526","#3e7a5c","#fffaf0"]);
+      chime(got.hidden?[784,988,1175,1568,2093]:[988,1175,1568]);
+      if(got.hidden) toast("隐藏款！你也太幸运了吧");
+      $("#againBtn").style.display="inline-block";
+      bagBusy=false;
+    },600);
+  });
+});
+$("#againBtn").addEventListener("click",()=>{
+  document.querySelectorAll(".bag").forEach(b=>b.classList.remove("opened","dim"));
+  $("#againBtn").style.display="none";
+  $("#blessingZone").innerHTML=`<div class="bags-snowman wiggle" title="小雪人在偷看">${snowmanSVG(true)}</div>`;
+  toast("选一个盲袋，再拆一次");
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
 </body>
 </html>

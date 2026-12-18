@@ -3,41 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>闻幽幽</title>
+  <title>闻幽幽的小站</title>
+  <meta name="description" content="闻幽幽的个人网站，记录生活、学习和新尝试。">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #2f2a33;
+      --muted: #7a7284;
+      --purple: #8a5aa8;
+      --pink: #e8a2c0;
+      --card: rgba(255, 255, 255, 0.72);
+    }
     body {
       font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #fdf6ec 0%, #f7eaf3 45%, #e9e4fb 100%);
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #fdf6ec 0%, #f3e8f7 100%);
-      color: #333;
-      padding: 24px;
+      overflow-x: hidden;
     }
-    .card {
-      text-align: center;
-      max-width: 560px;
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
     }
-    h1 { font-size: 2.6rem; letter-spacing: 0.12em; margin-bottom: 16px; }
-    p { font-size: 1.1rem; line-height: 1.8; color: #666; }
+    .blob.one { width: 420px; height: 420px; background: #f6c9dc; top: -140px; right: -100px; }
+    .blob.two { width: 360px; height: 360px; background: #cdbcf2; bottom: -120px; left: -90px; }
+    .blob.three { width: 220px; height: 220px; background: #fbe3b9; top: 42%; left: 62%; }
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 72px 24px 56px;
+    }
+    .hero { text-align: center; padding: 40px 0 52px; animation: rise 0.9s ease both; }
+    .avatar {
+      width: 92px; height: 92px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; font-weight: 600; color: #fff;
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      box-shadow: 0 16px 36px rgba(138, 90, 168, 0.35);
+    }
+    h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); letter-spacing: 0.14em; margin-bottom: 14px; }
+    .tagline { font-size: 1.12rem; color: var(--muted); line-height: 1.9; }
     .badge {
       display: inline-block;
-      margin-top: 28px;
-      padding: 8px 20px;
-      border: 1px solid #c9a8d8;
+      margin-top: 26px;
+      padding: 8px 22px;
+      border: 1px solid rgba(138, 90, 168, 0.45);
       border-radius: 999px;
-      color: #8a5aa8;
+      color: var(--purple);
+      background: rgba(255,255,255,0.55);
       font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 20px;
+      padding: 28px 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 32px rgba(90, 70, 120, 0.10);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: rise 0.9s ease both;
+    }
+    .card:nth-child(2) { animation-delay: 0.12s; }
+    .card:nth-child(3) { animation-delay: 0.24s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(90, 70, 120, 0.16); }
+    .icon { font-size: 1.9rem; margin-bottom: 14px; }
+    .card h2 { font-size: 1.18rem; margin-bottom: 10px; letter-spacing: 0.04em; }
+    .card p { color: var(--muted); line-height: 1.8; font-size: 0.98rem; }
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 2;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>闻幽幽</h1>
-    <p>你好，欢迎来到我的小站。<br>这里会慢慢记录我的生活、学习和新尝试。</p>
-    <span class="badge">网站建设中，敬请期待</span>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+  <main>
+    <section class="hero">
+      <div class="avatar">幽</div>
+      <h1>闻幽幽</h1>
+      <p class="tagline">你好，欢迎来到我的小站。<br>这里会慢慢记录我的生活、学习和新尝试。</p>
+      <span class="badge">✨ 第一个公开网站 · 2026.12.18 上线</span>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="icon">🛍️</div>
+        <h2>小红书小店</h2>
+        <p>正在筹备我的小红书店铺，学习选品和铺货中。好物分享，敬请期待。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🌱</div>
+        <h2>学习记录</h2>
+        <p>从零开始学新东西：电商、GitHub、建网站……一点一点来，每天进步一点点。</p>
+      </article>
+      <article class="card">
+        <div class="icon">💌</div>
+        <h2>生活碎片</h2>
+        <p>记录日常里的小确幸。愿我们都能把普通的日子，过得闪闪发光。</p>
+      </article>
+    </section>
+
+    <footer>
+      <p>© 2026 闻幽幽 · 用 GitHub Pages 搭建</p>
+      <p>慢慢来，比较快。</p>
+    </footer>
   </main>
 </body>
 </html>

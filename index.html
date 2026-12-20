@@ -7,119 +7,199 @@
 <meta name="description" content="18道题，测测你的前世身份：江湖侠客、宫廷画师、谪仙人……">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#1a1a1a;--indigo:#2c3e50;--red:#b03a2e;--gold:#c9a227;--paper:#faf7f0;--sage:#5d7a5d}
-body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden}
-.paper-bg{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 10%,rgba(44,62,80,.06),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(176,58,46,.05),transparent 50%),var(--paper);z-index:-2}
-.ink-cloud{position:fixed;border-radius:50%;filter:blur(40px);opacity:.12;z-index:-1;pointer-events:none}
-.screen{display:none;max-width:520px;margin:0 auto;padding:24px 20px 60px;min-height:100vh}
-.screen.active{display:block;animation:fadeIn .6s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* 开场 */
-.gate{text-align:center;padding-top:8vh}
-.seal{display:inline-block;background:var(--red);color:#fff;padding:6px 14px;border-radius:4px;letter-spacing:.4em;font-size:13px;margin-bottom:22px;transform:rotate(-2deg)}
-h1.title{font-size:52px;letter-spacing:.18em;font-weight:900;line-height:1.25}
-h1.title .dot{color:var(--red)}
-.subtitle{margin:16px 0 6px;font-size:17px;letter-spacing:.3em;color:var(--indigo)}
-.intro{margin:22px auto;max-width:400px;line-height:1.9;color:#444;font-size:15px}
-.door{width:170px;height:230px;margin:10px auto 26px;position:relative;perspective:700px}
-.door-frame{position:absolute;inset:0;border:3px solid var(--ink);border-radius:90px 90px 6px 6px;background:linear-gradient(180deg,#fdfbf6,#f3ecdc);overflow:hidden}
-.door-panel{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(180deg,#33475e,#22303f);transition:transform 1.6s cubic-bezier(.6,0,.2,1);z-index:2}
-.door-panel.left{left:0;transform-origin:left;border-right:1px solid var(--gold)}
-.door-panel.right{right:0;transform-origin:right;border-left:1px solid var(--gold)}
-.door.open .left{transform:rotateY(-105deg)}
-.door.open .right{transform:rotateY(105deg)}
-.door-light{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,225,150,.95),rgba(201,162,39,.35) 55%,transparent 75%);opacity:0;transition:opacity 1.2s .4s}
-.door.open .door-light{opacity:1}
-.door-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;letter-spacing:.2em;color:var(--ink);opacity:0;transition:opacity 1s 1s;z-index:3}
-.door.open .door-word{opacity:1}
-.name-input{width:100%;max-width:320px;padding:14px 18px;font-size:16px;text-align:center;border:1.5px solid #cbbfa5;border-radius:30px;background:#fffdf7;outline:none;font-family:inherit}
-.name-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.15)}
-.btn{display:inline-block;margin-top:22px;padding:15px 46px;font-size:17px;letter-spacing:.35em;text-indent:.35em;background:var(--ink);color:#f5edd8;border:none;border-radius:30px;cursor:pointer;font-family:inherit;transition:all .3s;box-shadow:0 8px 24px rgba(26,26,26,.22)}
+:root{--ink:#1c2226;--indigo:#2c3e50;--red:#a83a32;--gold:#c9a227;--gold2:#e6c65c;--paper:#f6f1e4;--sage:#5d7a5d}
+html{scroll-behavior:smooth}
+body{font-family:"Songti SC","STSong","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;color:var(--ink);min-height:100vh;overflow-x:hidden;background:#e9e2cf}
+/* ===== 分层水墨背景 ===== */
+.bg{position:fixed;inset:0;z-index:-3;overflow:hidden;background:linear-gradient(180deg,#f3ecd9 0%,#efe6d0 34%,#e7dec6 62%,#ddd0ae 100%)}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+.bg .layer{transition:opacity 1.4s ease,transform 2.2s ease}
+body[data-scene="quiz"] .bg .layer{transform:translateY(-14px) scale(1.02)}
+body[data-scene="tianji"] .bg .layer{transform:translateY(-26px) scale(1.05)}
+body[data-scene="result"] .bg .layer{transform:translateY(-8px)}
+.moon-glow{animation:moonPulse 6s ease-in-out infinite}
+@keyframes moonPulse{0%,100%{opacity:.55}50%{opacity:.9}}
+.cloud-drift{animation:drift 46s linear infinite alternate}
+.cloud-drift2{animation:drift 64s linear infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.bamboo-sway{transform-origin:top right;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}
+.paper-grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.25 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+#petals{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(60,48,28,.16) 100%)}
+/* ===== 通用 ===== */
+.screen{display:none;max-width:540px;margin:0 auto;padding:26px 20px 70px;min-height:100vh;position:relative}
+.screen.active{display:block;animation:fadeIn .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#musicBtn{position:fixed;top:16px;right:16px;z-index:60;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(201,162,39,.75);background:rgba(250,246,235,.88);backdrop-filter:blur(6px);font-size:19px;cursor:pointer;box-shadow:0 6px 18px rgba(60,48,28,.18);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+#musicBtn.playing{animation:spinSlow 9s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+#musicBtn:active{transform:scale(.92)}
+.seal{display:inline-block;background:linear-gradient(145deg,#b8433a,#93302a);color:#fdf6e9;padding:7px 16px 7px 20px;border-radius:5px;letter-spacing:.42em;font-size:13px;margin-bottom:24px;transform:rotate(-2deg);box-shadow:0 5px 14px rgba(147,48,42,.35),inset 0 0 0 1.5px rgba(253,246,233,.55)}
+.gold-rule{width:150px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.gold-rule::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:9px;background:transparent;padding:0 6px}
+.btn{display:inline-block;margin-top:22px;padding:16px 48px;font-size:17px;letter-spacing:.38em;text-indent:.38em;background:linear-gradient(160deg,#242d33,#141a1e);color:#f3e9cf;border:1px solid rgba(201,162,39,.55);border-radius:32px;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .25s;box-shadow:0 12px 28px rgba(20,26,30,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(20,26,30,.34),0 0 0 4px rgba(201,162,39,.14)}
 .btn:active{transform:scale(.96)}
-.btn.gold{background:linear-gradient(135deg,#a8841c,var(--gold));color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #cbbfa5;box-shadow:none}
-.note{margin-top:16px;font-size:12px;color:#999}
-.christmas-link{display:block;margin-top:34px;color:var(--sage);font-size:14px;text-decoration:none;letter-spacing:.15em}
-/* 答题 */
-.progress-wrap{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
-.incense{flex:1;height:6px;background:#e8dfca;border-radius:3px;overflow:hidden;position:relative}
-.incense-bar{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:3px;transition:width .6s ease;position:relative}
-.incense-bar::after{content:"";position:absolute;right:-2px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#ff9d45;box-shadow:0 0 10px 3px rgba(255,157,69,.7);animation:flicker .8s infinite alternate}
-@keyframes flicker{from{transform:scale(.8)}to{transform:scale(1.15)}}
-.q-count{font-size:13px;color:#888;letter-spacing:.1em;white-space:nowrap}
-.q-phase{text-align:center;font-size:13px;letter-spacing:.5em;text-indent:.5em;color:var(--gold);margin-bottom:12px}
-.q-text{font-size:21px;line-height:1.65;font-weight:700;text-align:center;margin:0 4px 28px;min-height:66px}
-.opts{display:flex;flex-direction:column;gap:14px}
-.opt{padding:17px 20px;background:#fffdf7;border:1.5px solid #e2d7bd;border-radius:14px;font-size:16px;line-height:1.55;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.btn.gold{background:linear-gradient(140deg,#8f6d14,#c9a227 55%,#e6c65c);color:#fffdf4;border-color:rgba(255,244,200,.7)}
+.btn.ghost{background:rgba(255,253,247,.55);color:var(--ink);border:1.5px solid #c3b28c;box-shadow:none;backdrop-filter:blur(4px)}
+/* ===== 开场 ===== */
+.gate{text-align:center;padding-top:6.5vh}
+h1.title{font-size:56px;letter-spacing:.2em;text-indent:.2em;font-weight:900;line-height:1.22;text-shadow:0 2px 0 rgba(255,255,255,.65),0 14px 34px rgba(60,48,28,.18)}
+h1.title .dot{color:var(--red)}
+.subtitle{margin-top:14px;font-size:18px;letter-spacing:.62em;text-indent:.62em;color:var(--indigo)}
+.intro{margin:20px auto 4px;max-width:420px;line-height:2;color:#4a4234;font-size:15.5px}
+.door{width:186px;height:252px;margin:16px auto 28px;position:relative;perspective:760px;filter:drop-shadow(0 24px 34px rgba(60,48,28,.28))}
+.door-frame{position:absolute;inset:0;border:3px solid #2a333a;border-radius:96px 96px 8px 8px;background:radial-gradient(circle at 50% 40%,#fff8df,#f1e5c8 70%);overflow:hidden;box-shadow:inset 0 0 0 6px rgba(201,162,39,.28)}
+.door-panel{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(165deg,#3a4d61,#1f2c39 70%);transition:transform 1.8s cubic-bezier(.65,0,.18,1);z-index:2}
+.door-panel::before{content:"";position:absolute;inset:16px 12px;border:1.5px solid rgba(230,198,92,.5);border-radius:70px 70px 4px 4px}
+.door-panel.left{left:0;transform-origin:left;border-right:1.5px solid var(--gold)}
+.door-panel.right{right:0;transform-origin:right;border-left:1.5px solid var(--gold)}
+.door.open .left{transform:rotateY(-108deg)}
+.door.open .right{transform:rotateY(108deg)}
+.door-light{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(255,232,160,.98),rgba(201,162,39,.4) 55%,transparent 78%);opacity:0;transition:opacity 1.3s .45s}
+.door.open .door-light{opacity:1}
+.door-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:47px;font-weight:900;letter-spacing:.24em;text-indent:.24em;color:#3a2f16;opacity:0;transform:scale(1.25);transition:opacity 1.1s 1.05s,transform 1.1s 1.05s;z-index:3;text-shadow:0 0 26px rgba(255,226,150,.95)}
+.door.open .door-word{opacity:1;transform:scale(1)}
+.name-input{width:100%;max-width:330px;padding:15px 20px;font-size:16px;text-align:center;letter-spacing:.14em;border:1.5px solid #c3b28c;border-radius:32px;background:rgba(255,253,247,.92);outline:none;font-family:inherit;box-shadow:inset 0 2px 8px rgba(60,48,28,.08);transition:border-color .3s,box-shadow .3s}
+.name-input:focus{border-color:var(--gold);box-shadow:0 0 0 5px rgba(201,162,39,.16)}
+.note{margin-top:17px;font-size:12.5px;color:#8a7c5e;letter-spacing:.08em}
+.christmas-link{display:inline-block;margin-top:36px;color:var(--sage);font-size:14.5px;text-decoration:none;letter-spacing:.16em;padding:9px 20px;border:1px solid rgba(93,122,93,.45);border-radius:24px;background:rgba(255,253,247,.6);backdrop-filter:blur(4px)}
+/* ===== 答题 ===== */
+.progress-wrap{display:flex;align-items:center;gap:14px;margin:10px 0 24px}
+.incense{flex:1;height:7px;background:rgba(255,253,247,.65);border:1px solid rgba(195,178,140,.6);border-radius:4px;position:relative;box-shadow:inset 0 1px 4px rgba(60,48,28,.14)}
+.incense-bar{height:100%;width:0;background:linear-gradient(90deg,#8a6a55,var(--red) 70%,#e07b39);border-radius:4px;transition:width .7s cubic-bezier(.2,.8,.3,1);position:relative}
+.incense-bar::after{content:"";position:absolute;right:-3px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle,#ffe9b0,#ff9d45 60%,rgba(255,120,40,.0) 78%);box-shadow:0 0 14px 5px rgba(255,157,69,.65);animation:flicker .75s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scale(.82)}to{transform:scale(1.18)}}
+.q-count{font-size:13.5px;color:#6d5f45;letter-spacing:.14em;white-space:nowrap;font-weight:700}
+.q-phase{text-align:center;font-size:13px;letter-spacing:.58em;text-indent:.58em;color:#96742a;margin-bottom:14px;font-weight:700}
+.q-text{font-size:22.5px;line-height:1.68;font-weight:900;text-align:center;margin:0 2px 30px;min-height:74px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.opts{display:flex;flex-direction:column;gap:15px;perspective:900px}
+.opt{padding:18px 21px 18px 24px;background:linear-gradient(155deg,rgba(255,254,249,.96),rgba(248,240,220,.94));border:1.5px solid #d8c9a4;border-radius:16px;font-size:16.5px;line-height:1.58;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(60,48,28,.1),inset 0 1px 0 #fff;transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s,border-color .28s;animation:optIn .55s cubic-bezier(.2,.8,.3,1) both}
+.opt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold2),var(--gold));opacity:0;transition:opacity .25s}
+.opt:nth-child(2){animation-delay:.07s}.opt:nth-child(3){animation-delay:.14s}.opt:nth-child(4){animation-delay:.21s}
+@keyframes optIn{from{opacity:0;transform:translateY(18px) rotateX(9deg)}to{opacity:1;transform:none}}
+@media(hover:hover){.opt:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16px 32px rgba(60,48,28,.16),0 0 0 3px rgba(201,162,39,.16)}.opt:hover::before{opacity:1}}
 .opt:active{transform:scale(.98)}
-.opt.picked{border-color:var(--gold);background:linear-gradient(135deg,#fff8e1,#fdf3d0);box-shadow:0 0 0 3px rgba(201,162,39,.25),0 10px 26px rgba(201,162,39,.25);transform:scale(1.02)}
-.opt.picked::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,220,120,.55),transparent 65%);animation:glow .5s ease}
+.opt.picked{border-color:var(--gold);background:linear-gradient(140deg,#fff6d8,#f7e7b8);box-shadow:0 0 0 3px rgba(201,162,39,.3),0 18px 38px rgba(201,162,39,.34);transform:translateY(-3px) scale(1.018)}
+.opt.picked::before{opacity:1}
+.opt.picked::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,222,130,.65),transparent 66%);animation:glow .55s ease}
 @keyframes glow{from{opacity:0}to{opacity:1}}
-.ink-transition{animation:inkIn .55s ease}
-@keyframes inkIn{from{opacity:0;filter:blur(8px);transform:scale(1.015)}to{opacity:1;filter:none;transform:none}}
-/* 推演 */
-.tianji{text-align:center;padding-top:16vh}
-.mingpan{width:220px;height:220px;margin:0 auto 30px;position:relative}
-.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(201,162,39,.55)}
-.ring.r1{inset:0;animation:spin 7s linear infinite;border-style:dashed}
-.ring.r2{inset:26px;animation:spinR 5s linear infinite;border-color:rgba(44,62,80,.45)}
-.ring.r3{inset:54px;animation:spin 3.5s linear infinite;border-color:rgba(176,58,46,.45)}
+.ink-transition{animation:inkIn .6s cubic-bezier(.2,.8,.3,1)}
+@keyframes inkIn{from{opacity:0;filter:blur(9px);transform:scale(1.018)}to{opacity:1;filter:none;transform:none}}
+/* ===== 推演 ===== */
+.tianji{text-align:center;padding-top:13vh}
+.mingpan{width:236px;height:236px;margin:0 auto 26px;position:relative;filter:drop-shadow(0 18px 34px rgba(60,48,28,.25))}
+.ring{position:absolute;border-radius:50%}
+.ring.r1{inset:0;border:1.5px dashed rgba(150,116,42,.8);animation:spin 8s linear infinite}
+.ring.r2{inset:27px;border:1.5px solid rgba(44,62,80,.55);animation:spinR 5.5s linear infinite}
+.ring.r3{inset:56px;border:1.5px solid rgba(168,58,50,.55);animation:spin 3.6s linear infinite}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(201,162,39,.3)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinR{to{transform:rotate(-360deg)}}
-.ring i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);top:-4px;left:50%;box-shadow:0 0 10px var(--gold)}
-.mingpan-core{position:absolute;inset:82px;border-radius:50%;background:radial-gradient(circle,#fff3cf,var(--gold));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#6b5410;animation:pulse 1.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.beam{width:70px;height:180px;margin:-16px auto 0;background:linear-gradient(180deg,rgba(255,226,150,.0),rgba(255,226,150,.75),rgba(255,226,150,0));filter:blur(6px);animation:beamIn 1.6s ease forwards;opacity:0}
+.ring i{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#ffe9b0,var(--gold));top:-4px;left:50%;box-shadow:0 0 12px var(--gold)}
+.ring b{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--red);bottom:6%;left:12%;box-shadow:0 0 9px rgba(168,58,50,.8)}
+.mingpan-core{position:absolute;inset:86px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff6d8,#e6c65c 62%,#b18f1e);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#5f4a0e;box-shadow:0 0 44px rgba(201,162,39,.65),inset 0 2px 8px rgba(255,255,255,.8);animation:pulse 1.35s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.beam{width:82px;height:200px;margin:-20px auto 0;background:linear-gradient(180deg,transparent,rgba(255,230,160,.85),transparent);filter:blur(7px);animation:beamIn 1.8s ease forwards;opacity:0}
 @keyframes beamIn{to{opacity:1}}
-.tianji-text{font-size:19px;letter-spacing:.45em;text-indent:.45em;color:var(--indigo)}
-/* 结果 */
-.result-hero{text-align:center;position:relative;padding-top:10px}
-.result-img-wrap{position:relative;width:min(88vw,400px);margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 22px 50px rgba(26,26,26,.18);background:#fff}
-.result-img{width:100%;display:block;animation:heroIn 1.4s cubic-bezier(.2,.8,.3,1) both, floaty 5s ease-in-out 1.4s infinite}
-@keyframes heroIn{from{opacity:0;transform:scale(1.12) translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.tianji-text{font-size:20px;letter-spacing:.5em;text-indent:.5em;color:var(--indigo);font-weight:700;transition:opacity .3s}
+/* ===== 结果 ===== */
+.result-hero{text-align:center;position:relative;padding-top:6px}
+.result-img-wrap{position:relative;width:min(90vw,410px);margin:0 auto;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fffdf6,#f4ecd7);border:1.5px solid rgba(201,162,39,.55);box-shadow:0 30px 60px rgba(60,48,28,.26),0 0 0 6px rgba(255,253,247,.55)}
+.result-img{width:100%;display:block;animation:heroIn 1.5s cubic-bezier(.2,.8,.3,1) both,floaty 5.5s ease-in-out 1.5s infinite;will-change:transform}
+@keyframes heroIn{from{opacity:0;transform:scale(1.13) translateY(28px);filter:blur(11px)}to{opacity:1;transform:none;filter:none}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.particle{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;pointer-events:none;animation:rise 3.4s ease-in infinite}
-@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.95}100%{opacity:0;transform:translateY(-190px) scale(1.15)}}
-.hidden-badge{display:none;margin:0 auto 12px;width:fit-content;padding:6px 18px;border-radius:20px;background:linear-gradient(135deg,#a8841c,var(--gold));color:#fff;font-size:13px;letter-spacing:.3em;text-indent:.3em;box-shadow:0 6px 18px rgba(201,162,39,.45)}
-.result-name{font-size:44px;font-weight:900;letter-spacing:.22em;text-indent:.22em;margin-top:24px}
-.result-name span{display:inline-block;opacity:0;animation:charIn .7s ease forwards}
-@keyframes charIn{from{opacity:0;transform:translateY(20px) scale(1.4);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.result-verdict{margin-top:10px;font-size:16px;letter-spacing:.35em;text-indent:.35em;color:var(--red)}
-.result-who{margin-top:12px;color:#777;font-size:14px;letter-spacing:.12em}
-.scroll-hint{margin:30px 0 4px;text-align:center;color:#aaa;font-size:13px;letter-spacing:.3em;animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.card{background:#fffdf7;border:1.5px solid #e8dfca;border-radius:18px;padding:24px 22px;margin-top:20px;box-shadow:0 10px 30px rgba(26,26,26,.06)}
-.card h3{font-size:16px;letter-spacing:.35em;color:var(--indigo);margin-bottom:16px;text-align:center}
-.card p{line-height:1.95;color:#3d3d3d;font-size:15px}
+.result-img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,240,190,.34) 48%,transparent 62%);transform:translateX(-120%);animation:sheen 2.6s ease .7s both;pointer-events:none}
+@keyframes sheen{to{transform:translateX(120%)}}
+.particle{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#ffeec0,var(--gold));opacity:0;pointer-events:none;animation:rise 3.6s ease-in infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.95}100%{opacity:0;transform:translateY(-205px) scale(1.18)}}
+.hidden-badge{display:none;margin:0 auto 14px;width:fit-content;padding:7px 20px 7px 24px;border-radius:22px;background:linear-gradient(140deg,#8f6d14,var(--gold) 55%,var(--gold2));color:#fffdf4;font-size:13.5px;letter-spacing:.34em;text-indent:.34em;box-shadow:0 8px 22px rgba(201,162,39,.5)}
+.result-name{font-size:47px;font-weight:900;letter-spacing:.24em;text-indent:.24em;margin-top:26px;text-shadow:0 2px 0 rgba(255,255,255,.7),0 14px 30px rgba(60,48,28,.18)}
+.result-name span{display:inline-block;opacity:0;animation:charIn .75s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes charIn{from{opacity:0;transform:translateY(22px) scale(1.45);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.result-verdict{margin-top:11px;font-size:16.5px;letter-spacing:.38em;text-indent:.38em;color:var(--red);font-weight:700}
+.result-who{margin-top:13px;color:#7a6a4c;font-size:14px;letter-spacing:.14em}
+.scroll-hint{margin:32px 0 2px;text-align:center;color:#97855f;font-size:13px;letter-spacing:.32em;text-indent:.32em;animation:bob 1.9s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.card{background:linear-gradient(160deg,rgba(255,254,249,.97),rgba(249,242,224,.95));border:1.5px solid #ddcfa9;border-radius:20px;padding:26px 23px;margin-top:22px;box-shadow:0 16px 38px rgba(60,48,28,.13),inset 0 1px 0 #fff;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
+.card.reveal{opacity:1;transform:none}
+.card h3{font-size:16.5px;letter-spacing:.4em;text-indent:.4em;color:var(--indigo);margin-bottom:18px;text-align:center}
+.card p{line-height:2;color:#3f382b;font-size:15.5px}
 .radar-wrap{display:flex;justify-content:center}
-.dim-bars{margin-top:8px}
-.dim-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
-.dim-row b{width:36px;text-align:right;color:var(--indigo)}
-.dim-track{flex:1;height:9px;background:#eee4cb;border-radius:5px;overflow:hidden}
-.dim-fill{height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--indigo),var(--gold));transition:width 1.3s cubic-bezier(.2,.8,.3,1)}
-.dim-row span{width:34px;color:#888}
-.kv{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px dashed #e8dfca;font-size:15px}
+.dim-bars{margin-top:10px}
+.dim-row{display:flex;align-items:center;gap:11px;margin:10px 0;font-size:14.5px}
+.dim-row b{width:38px;text-align:right;color:var(--indigo)}
+.dim-track{flex:1;height:10px;background:#ece0c2;border-radius:6px;overflow:hidden;box-shadow:inset 0 1px 4px rgba(60,48,28,.16)}
+.dim-fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--indigo),var(--gold) 80%,var(--gold2));transition:width 1.4s cubic-bezier(.2,.8,.3,1)}
+.dim-row span{width:36px;color:#8a7c5e;font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px dashed #ddcfa9;font-size:15.5px}
 .kv:last-child{border-bottom:none}
-.kv b{color:var(--indigo);letter-spacing:.15em}
-.actions{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.kv b{color:var(--indigo);letter-spacing:.16em;white-space:nowrap}
+.actions{display:flex;flex-direction:column;gap:13px;margin-top:30px}
 .actions .btn{margin-top:0;width:100%;text-align:center}
-.footer{text-align:center;margin-top:40px;color:#bbb;font-size:12px;letter-spacing:.25em;line-height:2}
-.toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%) translateY(20px);background:rgba(26,26,26,.9);color:#f5edd8;padding:12px 24px;border-radius:26px;font-size:14px;opacity:0;pointer-events:none;transition:all .35s;z-index:99;white-space:nowrap}
+.footer{text-align:center;margin-top:44px;color:#a08c62;font-size:12.5px;letter-spacing:.28em;line-height:2.1}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:rgba(28,34,38,.92);color:#f5edd8;padding:13px 26px;border-radius:28px;font-size:14px;opacity:0;pointer-events:none;transition:all .35s;z-index:99;white-space:nowrap;box-shadow:0 14px 32px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:380px){h1.title{font-size:42px}.result-name{font-size:36px}}
+@media(max-width:380px){h1.title{font-size:44px}.result-name{font-size:38px}.q-text{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body>
-<div class="paper-bg"></div>
-<div class="ink-cloud" style="width:300px;height:300px;background:#2c3e50;top:-90px;left:-90px"></div>
-<div class="ink-cloud" style="width:260px;height:260px;background:#b03a2e;bottom:-80px;right:-70px"></div>
+<body data-scene="intro">
+<div class="bg" aria-hidden="true">
+<svg viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+   <stop offset="0%" stop-color="#fff3cf" stop-opacity=".95"/><stop offset="42%" stop-color="#f3df9f" stop-opacity=".45"/><stop offset="100%" stop-color="#f3df9f" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3ad" stop-opacity=".5"/><stop offset="1" stop-color="#8fa3ad" stop-opacity=".12"/></linearGradient>
+  <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7484" stop-opacity=".62"/><stop offset="1" stop-color="#5d7484" stop-opacity=".18"/></linearGradient>
+  <linearGradient id="mNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33475e" stop-opacity=".8"/><stop offset="1" stop-color="#33475e" stop-opacity=".34"/></linearGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>
+ <g class="layer">
+  <circle class="moon-glow" cx="628" cy="176" r="158" fill="url(#moonHalo)"/>
+  <circle cx="628" cy="176" r="57" fill="#fdf6dc" opacity=".94"/>
+  <circle cx="608" cy="160" r="9" fill="#ead9a8" opacity=".55"/><circle cx="646" cy="194" r="6" fill="#ead9a8" opacity=".5"/>
+  <path d="M-40 520 L120 392 L238 478 L368 350 L512 470 L640 382 L850 510 L850 1200 L-40 1200 Z" fill="url(#mFar)"/>
+  <g class="cloud-drift" filter="url(#soft)" fill="#fffdf4" opacity=".72">
+   <ellipse cx="180" cy="468" rx="230" ry="34"/><ellipse cx="560" cy="540" rx="280" ry="40"/>
+  </g>
+  <path d="M-40 690 L96 548 L226 650 L356 516 L520 656 L668 548 L850 676 L850 1200 L-40 1200 Z" fill="url(#mMid)"/>
+  <g class="cloud-drift2" filter="url(#soft)" fill="#fdf8ea" opacity=".8">
+   <ellipse cx="330" cy="704" rx="320" ry="42"/><ellipse cx="700" cy="786" rx="260" ry="38"/>
+  </g>
+  <path d="M-40 920 L130 742 L286 872 L438 716 L606 874 L724 772 L850 884 L850 1200 L-40 1200 Z" fill="url(#mNear)"/>
+  <g opacity=".5" stroke="#24313d" stroke-width="3" fill="none" stroke-linecap="round">
+   <path d="M96 300 q14-12 28 0 q14-12 28 0"/><path d="M168 344 q11-10 22 0 q11-10 22 0"/><path d="M520 292 q12-11 24 0 q12-11 24 0"/>
+  </g>
+  <g class="bamboo-sway" opacity=".78">
+   <path d="M812 -20 C796 180 800 360 826 540" stroke="#3f5a49" stroke-width="13" fill="none" stroke-linecap="round"/>
+   <path d="M760 -30 C752 130 758 280 778 420" stroke="#4c6a55" stroke-width="9" fill="none" stroke-linecap="round"/>
+   <g fill="#47634f">
+    <path d="M800 92 q-74-34-122 4 q62 26 122-4Z"/><path d="M806 176 q-86-18-128 34 q72 12 128-34Z"/>
+    <path d="M812 268 q-70-42-126-14 q56 34 126 14Z"/><path d="M762 66 q-58-44-112-26 q44 40 112 26Z"/>
+    <path d="M766 150 q-76-8-112 40 q64 4 112-40Z"/>
+   </g>
+  </g>
+  <g opacity=".66">
+   <path d="M-24 1140 C70 1030 150 1006 248 1028 C150 1062 70 1110 -24 1200Z" fill="#2e4238"/>
+   <path d="M824 1160 C740 1052 660 1028 566 1050 C662 1084 742 1132 824 1200Z" fill="#2e4238"/>
+  </g>
+ </g>
+</svg>
+</div>
+<div class="paper-grain"></div>
+<canvas id="petals"></canvas>
+<div class="vignette"></div>
+<button id="musicBtn" aria-label="音乐开关" title="音乐开关">♪</button>
 
-<!-- 开场 -->
 <section class="screen active" id="screen-intro">
  <div class="gate">
   <div class="seal">闻幽幽 出品</div>
   <h1 class="title">溯源<span class="dot">·</span>前世</h1>
   <div class="subtitle">身 份 测 试</div>
+  <div class="gold-rule"></div>
   <p class="intro">一炷香，十八问。<br>推开这扇门，看看你前世是仗剑天涯的侠客，<br>还是误落凡尘的谪仙人。</p>
   <div class="door" id="door">
    <div class="door-frame"><div class="door-light"></div><div class="door-word">溯源</div></div>
@@ -127,12 +207,11 @@ h1.title .dot{color:var(--red)}
   </div>
   <input class="name-input" id="nameInput" maxlength="12" placeholder="写下你的名字（仅作仪式感）">
   <br><button class="btn gold" id="startBtn">开启溯源</button>
-  <p class="note">名字只在你的手机里，不存储、不上传 · 共18题，约2分钟</p>
+  <p class="note">点击开启后古琴声起 · 名字只在你的手机里，不存储、不上传 · 共18题约2分钟</p>
   <a class="christmas-link" href="christmas.html">🎄 去闻幽幽的圣诞小屋逛逛 →</a>
  </div>
 </section>
 
-<!-- 答题 -->
 <section class="screen" id="screen-quiz">
  <div class="progress-wrap">
   <div class="incense"><div class="incense-bar" id="incenseBar"></div></div>
@@ -145,11 +224,10 @@ h1.title .dot{color:var(--red)}
  </div>
 </section>
 
-<!-- 推演 -->
 <section class="screen" id="screen-tianji">
  <div class="tianji">
   <div class="mingpan">
-   <div class="ring r1"><i></i></div><div class="ring r2"><i></i></div><div class="ring r3"><i></i></div>
+   <div class="ring r1"><i></i><b></b></div><div class="ring r2"><i></i><b></b></div><div class="ring r3"><i></i></div>
    <div class="mingpan-core">命</div>
   </div>
   <div class="beam"></div>
@@ -157,7 +235,6 @@ h1.title .dot{color:var(--red)}
  </div>
 </section>
 
-<!-- 结果 -->
 <section class="screen" id="screen-result">
  <div class="result-hero">
   <div class="hidden-badge" id="hiddenBadge">✦ 隐藏身份 ✦</div>
@@ -169,7 +246,7 @@ h1.title .dot{color:var(--red)}
  <div class="scroll-hint">往下滑 · 看你的命运分析 ↓</div>
  <div class="card">
   <h3>五 维 命 盘</h3>
-  <div class="radar-wrap"><svg id="radar" width="270" height="250" viewBox="0 0 270 250"></svg></div>
+  <div class="radar-wrap"><svg id="radar" width="276" height="256" viewBox="0 0 276 256"></svg></div>
   <div class="dim-bars" id="dimBars"></div>
  </div>
  <div class="card"><h3>前 世 解 读</h3><p id="resultDesc"></p></div>
@@ -229,12 +306,113 @@ const QUESTIONS = [
 const $=id=>document.getElementById(id);
 let cur=0,scores={},dims=[0,0,0,0,0],hiddenHits=0,userName="",resultKey=null,lock=false;
 const PHASES=["性格底色","人生选择","灵魂倾向"];
-function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+
+/* ===== 花瓣粒子（单 canvas, rAF, 低开销） ===== */
+(function(){
+ const cv=$("petals"),ctx=cv.getContext("2d");let W,H,parts=[];
+ function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+ resize();addEventListener("resize",resize);
+ const N=Math.min(34,Math.floor(innerWidth/16));
+ for(let i=0;i<N;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:3+Math.random()*5,a:Math.random()*6.28,va:(Math.random()-.5)*.02,vy:.35+Math.random()*.65,ph:Math.random()*6.28,gold:Math.random()<.3});
+ let last=0;
+ function frame(t){
+  requestAnimationFrame(frame);
+  if(t-last<33)return;last=t;
+  ctx.clearRect(0,0,W,H);
+  for(const p of parts){
+   p.y+=p.vy;p.a+=p.va;p.x+=Math.sin(t/1400+p.ph)*.45;
+   if(p.y>H+14){p.y=-14;p.x=Math.random()*W}
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
+   ctx.fillStyle=p.gold?"rgba(201,162,39,.5)":"rgba(232,196,196,.62)";
+   ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*.55,0,0,6.29);ctx.fill();ctx.restore();
+  }
+ }
+ requestAnimationFrame(frame);
+})();
+
+/* ===== WebAudio 古琴配乐（合成, 无版权文件） ===== */
+const Music={
+ ctx:null,master:null,on:false,mode:"calm",timer:null,step:0,
+ scale:[293.66,329.63,392,440,523.25,587.33,659.25,783.99], /* D宫五声 */
+ melody:[4,5,4,2,3,4,-1,2,1,2,3,-1,4,3,2,1,2,-1,-1,-1,5,4,3,4,2,1,0,-1,1,2,-1,-1],
+ init(){
+  if(this.ctx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  this.ctx=new AC();
+  this.master=this.ctx.createGain();this.master.gain.value=0;
+  const comp=this.ctx.createDynamicsCompressor();
+  /* 简易混响：反馈延迟 */
+  const delay=this.ctx.createDelay(1);delay.delayTime.value=.34;
+  const fb=this.ctx.createGain();fb.gain.value=.32;
+  const wet=this.ctx.createGain();wet.gain.value=.28;
+  this.master.connect(comp);comp.connect(this.ctx.destination);
+  this.master.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(comp);
+ },
+ pluck(freq,vol,dur){
+  const t=this.ctx.currentTime;
+  const o=this.ctx.createOscillator();o.type="triangle";o.frequency.value=freq;
+  const o2=this.ctx.createOscillator();o2.type="sine";o2.frequency.value=freq*2;
+  const g=this.ctx.createGain(),g2=this.ctx.createGain();
+  const lp=this.ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(2400,t);lp.frequency.exponentialRampToValueAtTime(520,t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  g2.gain.setValueAtTime(vol*.32,t);g2.gain.exponentialRampToValueAtTime(.0001,t+dur*.45);
+  o.connect(g);o2.connect(g2);g.connect(lp);g2.connect(lp);lp.connect(this.master);
+  o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);
+ },
+ bass(freq,vol){
+  const t=this.ctx.currentTime,o=this.ctx.createOscillator(),g=this.ctx.createGain();
+  o.type="sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+3.4);
+  o.connect(g);g.connect(this.master);o.start(t);o.stop(t+3.5);
+ },
+ tick(){
+  if(!this.on)return;
+  const m=this.melody[this.step%this.melody.length];
+  const strong=this.mode!=="calm";
+  if(m>=0)this.pluck(this.scale[m],strong?.2:.15,strong?2.4:2.9);
+  if(this.step%8===0)this.bass(146.83,strong?.13:.09);
+  if(this.step%16===8)this.bass(196,strong?.1:.07);
+  this.step++;
+  const gap=this.mode==="tianji"?430:this.mode==="result"?620:780;
+  this.timer=setTimeout(()=>this.tick(),gap);
+ },
+ start(mode){
+  this.init();if(!this.ctx)return;
+  if(this.ctx.state==="suspended")this.ctx.resume();
+  this.mode=mode||this.mode;
+  if(!this.on){this.on=true;this.step=0;this.tick()}
+  this.master.gain.cancelScheduledValues(this.ctx.currentTime);
+  this.master.gain.linearRampToValueAtTime(this.mode==="tianji"?.85:.62,this.ctx.currentTime+1.1);
+  $("musicBtn").classList.add("playing");$("musicBtn").textContent="♫";
+ },
+ setMode(mode){
+  this.mode=mode;
+  if(this.on&&this.ctx)this.master.gain.linearRampToValueAtTime(mode==="tianji"?.85:.62,this.ctx.currentTime+1.2);
+ },
+ stop(){
+  this.on=false;clearTimeout(this.timer);
+  if(this.ctx)this.master.gain.linearRampToValueAtTime(0,this.ctx.currentTime+.5);
+  $("musicBtn").classList.remove("playing");$("musicBtn").textContent="♪";
+ },
+ chime(big){
+  if(!this.ctx||!this.on)return;
+  [587.33,880,1174.66].forEach((f,i)=>setTimeout(()=>this.pluck(f,big?.24:.15,3.2),i*170));
+  if(big)setTimeout(()=>this.bass(293.66,.16),120);
+ }
+};
+$("musicBtn").onclick=()=>{Music.on?Music.stop():(Music.start(document.body.dataset.scene==="tianji"?"tianji":"calm"),toast("古琴声起 ♫"))};
+
+function show(id,scene){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");document.body.dataset.scene=scene||"intro";window.scrollTo(0,0);
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+
 $("startBtn").onclick=()=>{
  userName=$("nameInput").value.trim();
+ Music.start("calm");Music.chime(false);
  $("door").classList.add("open");
- setTimeout(()=>{cur=0;scores={};dims=[0,0,0,0,0];hiddenHits=0;renderQ();show("screen-quiz")},1700);
+ setTimeout(()=>{cur=0;scores={};dims=[0,0,0,0,0];hiddenHits=0;renderQ();show("screen-quiz","quiz")},1750);
 };
 function renderQ(){
  const q=QUESTIONS[cur];
@@ -247,6 +425,7 @@ function renderQ(){
   const d=document.createElement("div");d.className="opt";d.textContent=o[0];
   d.onclick=()=>{
    if(lock)return;lock=true;d.classList.add("picked");
+   if(Music.on)Music.pluck(659.25,.1,1.6);
    scores[o[1]]=(scores[o[1]]||0)+2;
    o[2].forEach((v,i)=>dims[i]+=v);
    if(o[3])hiddenHits++;
@@ -257,18 +436,17 @@ function renderQ(){
      renderQ();
     }else{
      $("incenseBar").style.width="100%";
-     show("screen-tianji");
+     show("screen-tianji","tianji");Music.setMode("tianji");
      const steps=["天机推演中","星轨交错","命盘已定"];
-     steps.forEach((s,i)=>setTimeout(()=>$("tianjiText").textContent=s,i*1100));
-     setTimeout(showResult,3400);
+     steps.forEach((s,i)=>setTimeout(()=>$("tianjiText").textContent=s,i*1150));
+     setTimeout(showResult,3550);
     }
-   },520);
+   },560);
   };
   box.appendChild(d);
  });
 }
 function computeResult(){
- // 隐藏款：3道关键题全中谪仙选项才触发
  if(hiddenHits>=4)return "dixian";
  let best=null,bv=-1;
  Object.keys(IDENTITIES).forEach(k=>{
@@ -279,58 +457,57 @@ function computeResult(){
  return best||"xiake";
 }
 function finalDims(key){
- const base=IDENTITIES[key].dims;
- const max=[30,34,36,22,30];
+ const base=IDENTITIES[key].dims,max=[30,34,36,22,30];
  return dims.map((v,i)=>{
   const fromAnswers=Math.min(100,Math.round(v/max[i]*100));
   return Math.max(18,Math.min(99,Math.round(base[i]*0.55+fromAnswers*0.45)));
  });
 }
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("reveal")}),{threshold:.14});
 function showResult(){
  resultKey=computeResult();
- const idn=IDENTITIES[resultKey];
- const fd=finalDims(resultKey);
+ const idn=IDENTITIES[resultKey],fd=finalDims(resultKey);
+ Music.setMode("result");Music.chime(resultKey==="dixian");
  $("resultImg").src=idn.img;
  $("hiddenBadge").style.display=resultKey==="dixian"?"block":"none";
- $("resultName").innerHTML=idn.name.split("").map((c,i)=>`<span style="animation-delay:${0.25+i*0.22}s">${c}</span>`).join("");
+ $("resultName").innerHTML=idn.name.split("").map((c,i)=>`<span style="animation-delay:${0.3+i*0.24}s">${c}</span>`).join("");
  $("resultVerdict").textContent=idn.verdict;
  $("resultWho").textContent=userName?`—— ${userName} 的前世 ——`:"—— 你的前世 ——";
  $("resultDesc").textContent=idn.desc;
- $("kvLucky").textContent=idn.lucky;
- $("kvColor").textContent=idn.color;
- $("kvJob").textContent=idn.job;
- $("kvMatch").textContent=idn.match;
- // 粒子
+ $("kvLucky").textContent=idn.lucky;$("kvColor").textContent=idn.color;
+ $("kvJob").textContent=idn.job;$("kvMatch").textContent=idn.match;
  const wrap=$("imgWrap");
  wrap.querySelectorAll(".particle").forEach(p=>p.remove());
- for(let i=0;i<22;i++){
+ for(let i=0;i<26;i++){
   const p=document.createElement("div");p.className="particle";
-  p.style.left=(6+Math.random()*88)+"%";p.style.bottom=(4+Math.random()*22)+"%";
-  p.style.animationDelay=(Math.random()*3.2)+"s";
-  if(resultKey==="dixian"){p.style.width="8px";p.style.height="8px";p.style.boxShadow="0 0 12px #c9a227"}
+  p.style.left=(5+Math.random()*90)+"%";p.style.bottom=(3+Math.random()*24)+"%";
+  p.style.animationDelay=(Math.random()*3.4)+"s";
+  if(resultKey==="dixian"){p.style.width="8px";p.style.height="8px";p.style.boxShadow="0 0 13px #c9a227"}
   wrap.appendChild(p);
  }
  drawRadar(fd);
  const labels=["武力","智慧","魅力","财富","隐逸"];
  $("dimBars").innerHTML=fd.map((v,i)=>`<div class="dim-row"><b>${labels[i]}</b><div class="dim-track"><div class="dim-fill" data-w="${v}"></div></div><span>${v}</span></div>`).join("");
- show("screen-result");
- setTimeout(()=>document.querySelectorAll(".dim-fill").forEach(el=>el.style.width=el.dataset.w+"%"),350);
+ document.querySelectorAll(".card").forEach(c=>{c.classList.remove("reveal");io.observe(c)});
+ show("screen-result","result");
+ setTimeout(()=>document.querySelectorAll(".dim-fill").forEach(el=>el.style.width=el.dataset.w+"%"),420);
 }
 function drawRadar(fd){
- const cx=135,cy=122,R=84,labels=["武力","智慧","魅力","财富","隐逸"];
+ const cx=138,cy=124,R=85,labels=["武力","智慧","魅力","财富","隐逸"];
  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
  let s="";
  [0.25,0.5,0.75,1].forEach(f=>{
-  s+=`<polygon points="${[0,1,2,3,4].map(i=>pt(i,R*f).join(",")).join(" ")}" fill="none" stroke="#e2d7bd" stroke-width="1"/>`;
+  s+=`<polygon points="${[0,1,2,3,4].map(i=>pt(i,R*f).join(",")).join(" ")}" fill="rgba(255,253,247,.35)" stroke="#d8c9a4" stroke-width="1"/>`;
  });
- for(let i=0;i<5;i++){const[x,y]=pt(i,R);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e2d7bd"/>`;
-  const[lx,ly]=pt(i,R+24);s+=`<text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14" fill="#2c3e50" font-weight="bold">${labels[i]}</text>`}
+ for(let i=0;i<5;i++){const[x,y]=pt(i,R);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#d8c9a4"/>`;
+  const[lx,ly]=pt(i,R+25);s+=`<text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14.5" fill="#2c3e50" font-weight="bold">${labels[i]}</text>`}
  const pts=fd.map((v,i)=>pt(i,R*v/100).join(",")).join(" ");
- s+=`<polygon points="${pts}" fill="rgba(201,162,39,.32)" stroke="#c9a227" stroke-width="2.5" stroke-linejoin="round"><animate attributeName="opacity" from="0" to="1" dur="1.2s" fill="freeze"/></polygon>`;
- fd.forEach((v,i)=>{const[x,y]=pt(i,R*v/100);s+=`<circle cx="${x}" cy="${y}" r="4" fill="#b03a2e"/>`});
+ const start=fd.map(()=>pt(0,0).join(",")).join(" ");
+ s+=`<polygon points="${pts}" fill="rgba(201,162,39,.34)" stroke="#b18f1e" stroke-width="2.6" stroke-linejoin="round"><animate attributeName="points" from="${[0,1,2,3,4].map(i=>pt(i,2).join(",")).join(" ")}" to="${pts}" dur="1.25s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.3 1"/></polygon>`;
+ fd.forEach((v,i)=>{const[x,y]=pt(i,R*v/100);s+=`<circle cx="${x}" cy="${y}" r="4.2" fill="#a83a32" stroke="#fff8e6" stroke-width="1.4"/>`});
  $("radar").innerHTML=s;
 }
-$("retryBtn").onclick=()=>{$("door").classList.remove("open");show("screen-intro")};
+$("retryBtn").onclick=()=>{$("door").classList.remove("open");Music.setMode("calm");show("screen-intro","intro")};
 $("shareBtn").onclick=async()=>{
  const idn=IDENTITIES[resultKey];
  const text=`我测出来前世是「${idn.name}」——${idn.verdict}！18道题测测你的前世身份：${location.href.split("?")[0]}`;
@@ -342,31 +519,33 @@ $("shareBtn").onclick=async()=>{
 $("saveBtn").onclick=()=>{
  const idn=IDENTITIES[resultKey],fd=finalDims(resultKey);
  const c=$("cardCanvas"),x=c.getContext("2d");
- x.fillStyle="#faf7f0";x.fillRect(0,0,750,1180);
+ const grad=x.createLinearGradient(0,0,0,1180);
+ grad.addColorStop(0,"#f6f1e4");grad.addColorStop(1,"#e7dec6");
+ x.fillStyle=grad;x.fillRect(0,0,750,1180);
  x.strokeStyle="#c9a227";x.lineWidth=3;x.strokeRect(26,26,698,1128);
+ x.strokeStyle="rgba(201,162,39,.45)";x.lineWidth=1;x.strokeRect(38,38,674,1104);
  const img=new Image();
  img.onload=()=>{
-  // 裁切填充图片区
   const iw=620,ih=640,ix=65,iy=60;
   const scale=Math.max(iw/img.width,ih/img.height);
   const sw=iw/scale,sh=ih/scale,sx=(img.width-sw)/2,sy=Math.max(0,(img.height-sh)/3);
   x.save();x.beginPath();x.roundRect(ix,iy,iw,ih,18);x.clip();
   x.drawImage(img,sx,sy,sw,sh,ix,iy,iw,ih);x.restore();
-  x.fillStyle="#1a1a1a";x.textAlign="center";
-  x.font="900 76px 'PingFang SC','Microsoft YaHei',sans-serif";
+  x.fillStyle="#1c2226";x.textAlign="center";
+  x.font="900 76px 'Songti SC','PingFang SC','Microsoft YaHei',sans-serif";
   x.fillText(idn.name.split("").join(" "),375,800);
-  x.fillStyle="#b03a2e";x.font="30px 'PingFang SC',sans-serif";
+  x.fillStyle="#a83a32";x.font="700 30px 'Songti SC','PingFang SC',sans-serif";
   x.fillText(idn.verdict.split("").join(" "),375,852);
   const labels=["武力","智慧","魅力","财富","隐逸"];
   x.font="26px 'PingFang SC',sans-serif";
   fd.forEach((v,i)=>{
    const y=910+i*44;
    x.fillStyle="#2c3e50";x.textAlign="right";x.fillText(labels[i],190,y);
-   x.fillStyle="#eee4cb";x.beginPath();x.roundRect(210,y-20,380,16,8);x.fill();
+   x.fillStyle="#e3d5ae";x.beginPath();x.roundRect(210,y-20,380,16,8);x.fill();
    x.fillStyle="#c9a227";x.beginPath();x.roundRect(210,y-20,380*v/100,16,8);x.fill();
-   x.fillStyle="#888";x.textAlign="left";x.fillText(v,606,y);
+   x.fillStyle="#8a7c5e";x.textAlign="left";x.fillText(v,606,y);
   });
-  x.fillStyle="#999";x.textAlign="center";x.font="24px 'PingFang SC',sans-serif";
+  x.fillStyle="#97855f";x.textAlign="center";x.font="24px 'PingFang SC',sans-serif";
   x.fillText("溯源 · 前世身份测试 ｜ 闻幽幽的个人站",375,1146);
   const a=document.createElement("a");
   a.download="我的前世-"+idn.name+".png";a.href=c.toDataURL("image/png");a.click();
